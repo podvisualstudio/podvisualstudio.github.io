@@ -3,84 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PodVisual Studio</title>
+<title>PodVisual Studio · Ömer</title>
 <meta name="description" content="I turn audio-only podcast episodes into YouTube videos and short clips. First episode free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff;color:#1a1a1a;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:#1a5fb4}
-.w{max-width:760px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 40px;border-bottom:1px solid #e5e5e5}
-.name{font-weight:600;color:#666;font-size:15px}
-h1{font-size:34px;line-height:1.2;margin:14px 0 14px;font-weight:700}
-p{margin-bottom:12px}
-.muted{color:#666}
-.btn{display:inline-block;background:#1a1a1a;color:#fff;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:600;font-size:16px;margin:8px 8px 0 0}
-.btn.alt{background:#fff;color:#1a1a1a;border:1px solid #ccc}
-section{padding:40px 0;border-bottom:1px solid #e5e5e5}
-h2{font-size:22px;margin-bottom:12px}
-h3{font-size:17px;margin:14px 0 4px}
-.vid{position:relative;aspect-ratio:16/9;background:#eee;border-radius:6px;overflow:hidden;margin-top:10px}
+body{background:#FBF7F0;color:#2B2B2B;font:17px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#2F6FB0}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
+nav b{font-size:18px}nav a{color:#555;text-decoration:none;margin-left:22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:36px 0 40px}
+.hi{display:flex;align-items:center;gap:14px;margin-bottom:18px}.hi img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.hi div{font-size:15px;color:#666;line-height:1.35}.hi b{display:block;color:#2B2B2B;font-size:17px}
+h1{font-size:50px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h1 u{text-decoration:none;position:relative;z-index:0}h1 u:after{content:'';position:absolute;left:0;right:0;bottom:4px;height:12px;background:#9CC3E6;z-index:-1;border-radius:4px}
+.lead{font-size:18px;color:#555;margin:20px 0 26px}
+.btn{display:inline-block;background:#2F6FB0;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:700;margin:0 10px 10px 0}
+.btn.alt{background:#fff;color:#2B2B2B;border:1px solid #ddd}
+.frame{background:#fff;border-radius:22px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.07);transform:rotate(1.2deg)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-ol,ul{padding-left:22px}li{margin-bottom:6px}
-table{width:100%;border-collapse:collapse;margin-top:6px}
-td{padding:10px 0;border-bottom:1px solid #eee;vertical-align:top}
-td:last-child{text-align:right;white-space:nowrap;font-weight:600;padding-left:16px}
-footer{padding:28px 0 48px;color:#777;font-size:14px}
+.note{font-family:Caveat,cursive;font-size:25px;color:#2F6FB0;text-align:center;margin-top:10px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:56px}
+.trust div{background:#fff;border-radius:14px;padding:16px 18px;font-size:15px;color:#666}.trust b{display:block;font-size:19px;color:#2B2B2B}
+section{padding:56px 0;border-top:1px solid #E9E2D6}
+h2{font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:#666;max-width:640px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.card{background:#fff;border-radius:16px;padding:14px}
+.tag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:4px 4px 10px;color:#999}
+.static{aspect-ratio:16/9;border-radius:12px;background:#222;position:relative;display:grid;place-items:center}
+.static i{width:26%;aspect-ratio:1;background:#3a3a3a;border-radius:8px;display:block}
+.static s{position:absolute;left:14%;right:14%;bottom:16%;height:22px;background:repeating-linear-gradient(90deg,#5a5a5a 0 4px,transparent 4px 10px)}
+.cap{font-size:15px;color:#666;margin:10px 4px 2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.steps div{background:#fff;border-radius:16px;padding:22px}.steps b{display:block;font-size:18px;margin:6px 0 4px}.num{font-family:Caveat,cursive;font-size:30px;color:#2F6FB0;line-height:1}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.price div{background:#fff;border-radius:16px;padding:22px}.price .p{font-size:34px;font-weight:800;margin:4px 0}.price small{color:#777;font-size:15px;font-weight:500}
+.price ul{list-style:none;color:#666;font-size:15px}.price li{padding:4px 0}
+.price .on{outline:2px solid #2F6FB0}
+.end{text-align:center}.end .sub{margin:0 auto 22px}
+footer{padding:30px 0 50px;color:#888;font-size:14px;border-top:1px solid #E9E2D6}
+@media(max-width:820px){.hero,.ba{grid-template-columns:1fr}.trust,.steps,.price{grid-template-columns:1fr 1fr}h1{font-size:38px}.frame{transform:none}}
+@media(max-width:520px){.trust,.steps,.price{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="w">
+<nav><b>PodVisual Studio</b><div><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div></nav>
 
-<header>
-  <div class="name">PodVisual Studio · Ömer</div>
-  <h1>I turn audio-only podcasts into YouTube videos.</h1>
-  <p class="muted">You send an episode. I send back a full video with visuals, captions and chapters, plus short vertical clips for Shorts, Reels and LinkedIn. No camera, no re-recording.</p>
-  <a class="btn" href="mailto:automatefix.team@gmail.com?subject=Free%20podcast%20video">Get your first episode free</a>
-  <a class="btn alt" href="https://www.fiverr.com/podvisualstudio" target="_blank" rel="noopener">Fiverr</a>
-</header>
-
-<section>
-  <h2>Examples</h2>
-  <p class="muted">A full episode made from an openly licensed podcast. Each show gets a style that fits its topic; more examples coming soon.</p>
-  <h3>The First 3 Minutes of the Universe</h3>
-  <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/sO_Kx6W-Ju0" title="Example 1" loading="lazy" allowfullscreen></iframe></div>
-</section>
-
-<section>
-  <h2>Why bother?</h2>
-  <p>Most podcasts put a static cover image on YouTube. It rarely gets watched: there's nothing to look at, nothing to read with the sound off, and nothing to clip. A video with visuals and captions gives the same episode a real chance on YouTube and in short-form feeds.</p>
-</section>
-
-<section>
-  <h2>How it works</h2>
-  <ol>
-    <li>Send me a link to an episode or the audio file.</li>
-    <li>I make the video in a style that fits your show and your brand colors.</li>
-    <li>You get the video, 3 clips, chapters, a title and a thumbnail, ready to upload.</li>
-  </ol>
-</section>
-
-<section>
-  <h2>Pricing</h2>
-  <table>
-    <tr><td>First episode<br><span class="muted">So you can see if it fits your show</span></td><td>Free</td></tr>
-    <tr><td>Per episode<br><span class="muted">Full video up to 60 min, 3 clips, 2 revisions</span></td><td>$50</td></tr>
-    <tr><td>Monthly<br><span class="muted">4 episodes and 12 clips</span></td><td>$150 / month</td></tr>
-    <tr><td>Back catalog<br><span class="muted">Old episodes, each with title, thumbnail and chapters</span></td><td>10 for $149<br>25 for $299</td></tr>
-  </table>
-</section>
-
-<section>
-  <h2>Get in touch</h2>
-  <p>Email me a link to your show and the episode you'd like. I'll reply within a day.</p>
-  <a class="btn" href="mailto:automatefix.team@gmail.com?subject=Free%20podcast%20video">automatefix.team@gmail.com</a>
-</section>
-
-<footer>
-  Example videos use openly licensed or public-domain podcast audio (e.g. Astronomy Cast by Fraser Cain &amp; Dr. Pamela Gay, CC BY 4.0). They are demos, not client work, and the original creators are not affiliated with PodVisual Studio.
-</footer>
-
+<div class="hero">
+  <div>
+    <div class="hi"><img src="data:image/jpeg;base64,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" alt="Ömer"><div><b>Hi, I'm Ömer.</b>I make videos for audio-only podcasts.</div></div>
+    <h1>Your podcast deserves to be <u>seen</u>, not just heard.</h1>
+    <p class="lead">Send me one episode. I'll turn it into a YouTube video with visuals that follow the conversation, clean captions and chapters, plus short clips. The first one is on me.</p>
+    <a class="btn" href="#contact">Send me an episode</a><a class="btn alt" href="#examples">See examples</a>
+  </div>
+  <div><div class="frame"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/sO_Kx6W-Ju0" title="Example video" loading="lazy" allowfullscreen></iframe></div></div><div class="note">↑ a 33-min episode, no camera</div></div>
 </div>
+
+<div class="trust"><div><b>Free</b>first episode</div><div><b>48 hours</b>delivery</div><div><b>Your style</b>matched to your brand</div><div><b>3 clips</b>with every episode</div></div>
+</div>
+
+<section id="examples"><div class="w">
+  <h2>Same audio. A video worth watching.</h2>
+  <p class="sub">Most podcasts upload a cover image with a waveform. YouTube rarely recommends it, and people scroll past it with the sound off.</p>
+  <div class="ba">
+    <div class="card"><div class="tag">Before</div><div class="static"><i></i><s></s></div><div class="cap">Cover image + waveform. An hour of the same picture.</div></div>
+    <div class="card"><div class="tag" style="color:#2F6FB0">After</div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/sO_Kx6W-Ju0" title="After" loading="lazy" allowfullscreen></iframe></div><div class="cap">Visuals that follow the conversation, captions, chapters.</div></div>
+  </div>
+  <p class="sub" style="margin-top:18px">More examples coming soon: business, finance, coaching and health shows, plus animated characters for interview podcasts.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><span class="num">1</span><b>Send an episode</b>A link to your show or the audio file.</div>
+    <div><span class="num">2</span><b>Pick a style</b>Matched to your topic and brand colors.</div>
+    <div><span class="num">3</span><b>Upload</b>You get the video, 3 clips, chapters, a title and a thumbnail.</div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="w">
+  <h2>Simple pricing</h2>
+  <p class="sub">The first episode is free, so you can see if it fits your show.</p>
+  <div class="price">
+    <div><div>Per episode</div><div class="p">$50</div><ul><li>Full video, up to 60 min</li><li>3 vertical clips</li><li>Chapters, title, thumbnail</li><li>2 revisions</li></ul></div>
+    <div class="on"><div>Monthly</div><div class="p">$150 <small>/ month</small></div><ul><li>4 episodes</li><li>12 vertical clips</li><li>Same style, your brand</li><li>Priority delivery</li></ul></div>
+    <div><div>Back catalog</div><div class="p">$149 <small>/ 10 episodes</small></div><ul><li>Old episodes, finally on YouTube</li><li>Title, thumbnail, chapters each</li><li>25 episodes: $299</li></ul></div>
+  </div>
+</div></section>
+
+<section id="contact" class="end"><div class="w">
+  <h2>Let's make your first video.</h2>
+  <p class="sub">Email me a link to your show and the episode you'd like. I'll reply within a day.</p>
+  <a class="btn" href="mailto:automatefix.team@gmail.com?subject=Free%20podcast%20video&body=Hi%20%C3%96mer%2C%0A%0AMy%20podcast%3A%20%0AEpisode%3A%20">Email me your episode</a><a class="btn alt" href="https://www.fiverr.com/podvisualstudio" target="_blank" rel="noopener">Fiverr</a>
+</div></section>
+
+<footer><div class="w">PodVisual Studio · Ömer · automatefix.team@gmail.com<br>Example videos use openly licensed or public-domain podcast audio (e.g. Astronomy Cast by Fraser Cain &amp; Dr. Pamela Gay, CC BY 4.0). They are demos, not client work, and the original creators are not affiliated with PodVisual Studio.</div></footer>
 </body>
 </html>
